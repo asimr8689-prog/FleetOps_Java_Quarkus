@@ -1,0 +1,17 @@
+package com.fleetops.maintenance.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+public record MaintenanceRequest(
+        @NotNull Long vehicleId,
+        @NotBlank String maintenanceType,
+        String description,
+        @NotNull LocalDate scheduledDate,
+        BigDecimal nextDueOdometer,
+        LocalDate nextDueDate
+) {
+}
