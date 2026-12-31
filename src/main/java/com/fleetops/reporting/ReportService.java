@@ -132,14 +132,7 @@ public class ReportService {
         Long orgId = currentUser.organizationId();
         StringBuilder csv = new StringBuilder("id,vin,licensePlate,make,model,year,status,odometerKm\n");
         for (Vehicle v : vehicleRepository.<Vehicle>list("organizationId", orgId)) {
-            csv.append(v.id).append(',')
-                    .append(v.vin).append(',')
-                    .append(v.licensePlate).append(',')
-                    .append(v.make).append(',')
-                    .append(v.model).append(',')
-                    .append(v.year).append(',')
-                    .append(v.status).append(',')
-                    .append(v.odometerKm).append('\n');
+            csv.append(Csv.line(v.id, v.vin, v.licensePlate, v.make, v.model, v.year, v.status, v.odometerKm));
         }
         return csv.toString();
     }
@@ -147,11 +140,8 @@ public class ReportService {
     public String vehicleOperatingCostsToCsv() {
         StringBuilder csv = new StringBuilder("vehicleId,licensePlate,maintenanceCost,fuelCost,totalCost\n");
         for (Map<String, Object> row : vehicleOperatingCosts()) {
-            csv.append(row.get("vehicleId")).append(',')
-                    .append(row.get("licensePlate")).append(',')
-                    .append(row.get("maintenanceCost")).append(',')
-                    .append(row.get("fuelCost")).append(',')
-                    .append(row.get("totalCost")).append('\n');
+            csv.append(Csv.line(row.get("vehicleId"), row.get("licensePlate"), row.get("maintenanceCost"),
+                    row.get("fuelCost"), row.get("totalCost")));
         }
         return csv.toString();
     }
